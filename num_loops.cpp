@@ -15,7 +15,7 @@ int main() {
 
     // Greetings to the user and tell him what the code does.
     std::cout << "Hi Mr User."
-              << "This code displays the factors of the"
+              << "This code displays the factors of the "
               << "number you will enter.\n";
 
     // Get a number from the user
@@ -29,23 +29,25 @@ int main() {
 
         // Check if the number is a decimal
         if (number_int != number_float || number_int == 0) {
-            std::cout << "Please, enter a valid integer.";
+            std::cout << "Please, enter a valid integer";
         } else if (number_int > 0) {
             std::cout << " The factors of " << number_int << " are ";
 
-            // Check which numbers are factors and display them (for negative numbers)
-            for (i = 1; i >= number_int; i--) {
+            // Check which numbers are factors and display them
+            // For positive numbers.
+            for (i = 1; i <= number_int; i++) {
                 if (number_int % i == 0) {
-                    std::cout << i << " ";
+                    std::cout << "+-" << i << ", " << " ";
                 }
              }
 
-             // Check which numbers are factors and display them (for positive numbers)
+            // Check which numbers are factors and display them
+            // For negative numbers
             } else {
                 std::cout << " The factors of " << number_int << " are ";
-                for (i = 1; i >= number_int; i++) {
+                for (i = 1; i >= number_int; i--) {
                     if (number_int % i == 0) {
-                        std::cout <<" -"<< i << " ";
+                        std::cout <<" +-" << i <<", "<< " ";
                     }
                 }
 
@@ -55,5 +57,5 @@ int main() {
         std::cout << number_str << " is not a valid number."
                   << "Please, enter a new one";
     }
-    std::cout << "\nThanks for using the code";
+    std::cout << ". \nThanks for using the code";
     }
