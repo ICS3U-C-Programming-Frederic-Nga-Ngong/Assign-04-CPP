@@ -28,23 +28,32 @@ int main() {
         number_float = std::stof(number_str);
 
         // Check if the number is a decimal
-        if (number_int != number_float && number_int == 0) {
+        if (number_int != number_float || number_int == 0) {
             std::cout << "Please, enter a valid integer.";
-        } else {
+        } else if (number_int > 0) {
             std::cout << " The factors of " << number_int << " are ";
 
-            // Check which numbers are factors and display them.
-            for (i = 1; i <= number_int; i++) {
+            // Check which numbers are factors and display them (for negative numbers)
+            for (i = 1; i >= number_int; i--) {
                 if (number_int % i == 0) {
                     std::cout << i << " ";
                 }
-            }
-        }
+             }
+
+             // Check which numbers are factors and display them (for positive numbers)
+            } else {
+                std::cout << " The factors of " << number_int << " are ";
+                for (i = 1; i >= number_int; i++) {
+                    if (number_int % i == 0) {
+                        std::cout <<" -"<< i << " ";
+                    }
+                }
 
       // Inform the user if his input is not an integer.
+        }
     } catch (std::invalid_argument) {
         std::cout << number_str << " is not a valid number."
                   << "Please, enter a new one";
     }
     std::cout << "\nThanks for using the code";
-}
+    }
