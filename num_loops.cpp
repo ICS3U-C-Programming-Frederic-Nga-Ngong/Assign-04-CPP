@@ -6,12 +6,14 @@
 
 #include<iostream>
 #include<string>
+#include<cmath>
 
 int main() {
     std::string number_str;
     int number_int;
     float number_float;
-    int i, factor;
+    int i;
+    int factor;
 
     // Greetings to the user and tell him what the code does.
     std::cout << "Hi Mr User."
@@ -45,7 +47,7 @@ int main() {
             // For negative numbers
             } else {
                 std::cout << " The factors of " << number_int << " are ";
-                for (i = 1; i >= number_int; i--) {
+                for (i = 1; i <= abs(number_int); i++) {
                     if (number_int % i == 0) {
                         std::cout <<" +-" << i <<", "<< " ";
                     }
